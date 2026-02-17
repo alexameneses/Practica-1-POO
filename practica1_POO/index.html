@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingreso de datos</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!--Alexa Ximena García Meneses-->
+</head>
+<body>
+    <h1>Ingreso de datos</h1>
+    <!--Inicio de formulario-->
+    <div id="formulario">  
+    <p >Ingresa tu nombre:  
+    <input type="text" id="nombre"> </p>
+    <p>Ingresa tu edad: 
+    <input type="number" id="edad"> </p> 
+    <p>Ingresa tu correo:  
+    <input type="text" id="correo"> </p>
+    <p>Ingresa tu ocupación:
+    <input type="text" id="ocupacion"> <br></p> 
+    <!--Fin de formulario e inicio de botones:-->
+    <button onclick="mostrarDatos()">Mostrar</button><br><br>
+    <button onclick="borrarDatos()">Borrar</button><br>
+    <button onclick="cambiarEstilo()">Cambiar estilo</button>
+    <div id="datos" ></div>
+</div>
+    <script>
+        //Función que muestra los datos
+        function mostrarDatos() {   
+        let name = document.getElementById("nombre").value;
+        let age =Number(document.getElementById("edad").value);
+        let mail = document.getElementById("correo").value;
+        let ocupa = document.getElementById("ocupacion").value;
+        //Impresión de datos en pantalla:
+            document.getElementById("datos").innerHTML = " <br> <br>Tus datos son <br>" + 
+            "<br>" + "Nombre: " + name + "<br>"  + "Edad: "+ age + "<br>" + "Correo: "+ 
+            mail + "<br>" + "Ocupación: " + ocupa;
+         //Impresión de datos en consola
+            console.log("Los datos ingresados son: " + "Nombre: " + name  + "Edad: "+ age + 
+          "Correo: "+ mail + "Ocupación: " + ocupa );  
+    //Alerts si se detectan espacios vacíos:
+    if(name === "" || ocupa === "") {
+        alert("Rellena todos los espacios >:(");
+    }
+
+    if(age <= 0 ){
+        alert("Edad no válida");
+    }
+    if(!mail.includes("@" || mail === "")) {
+        alert("Correo no válido");
+    }
+  
+    }
+    //Función para eliminar los datos
+    function borrarDatos() {
+        document.getElementById("nombre").value="";
+        document.getElementById("edad").value="";
+        document.getElementById("correo").value="";
+        document.getElementById("ocupacion").value="";
+        document.getElementById("datos").innerHTML ="";
+    }
+    //Función para cambiar estilos:
+        function cambiarEstilo() {
+    document.getElementById("formulario").classList.toggle("activo");
+}
+
+    
+
+    </script>        
+
+</body>
+</html>
